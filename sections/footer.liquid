@@ -56,7 +56,12 @@
 
       <div class="footer-column footer-contact">
         <h2 class="footer-heading">Contact</h2>
-        <a class="footer-contact__link" href="{{ section.settings.contact_page.url | default: '/pages/contact' }}">Contact Us</a>
+        <ul class="footer-links">
+          <li><a class="footer-contact__link" href="{{ section.settings.contact_page.url | default: '/pages/contact' }}">Contact Us</a></li>
+          {% if pages['bulk-orders'].url != blank %}
+            <li><a class="footer-contact__link" href="{{ pages['bulk-orders'].url }}">Bulk Order Inquiry</a></li>
+          {% endif %}
+        </ul>
         {% if section.settings.location != blank %}<p>{{ section.settings.location }}</p>{% endif %}
       </div>
     </div>
