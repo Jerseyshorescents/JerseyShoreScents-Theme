@@ -1,0 +1,81 @@
+<section class="bulk-page">
+  <header class="bulk-hero page-width">
+    <div class="bulk-wave" aria-hidden="true">≈</div>
+    <p class="eyebrow">HANDCRAFTED FOR YOUR SPECIAL OCCASION</p>
+    <h1>Bulk Orders &amp; Personalized Party Favors</h1>
+    <p>Make your celebration extra special with personalized whipped body butters, handcrafted by JerseyShoreScents. Perfect for weddings, showers, birthdays and corporate events.</p>
+  </header>
+  <div class="page-width bulk-inner">
+    <h2>Bulk Pricing</h2>
+    <div class="bulk-grid bulk-tiers">
+      <div><strong>30–49 jars</strong><span>15% OFF</span><small>Retail price</small></div>
+      <div><strong>50–99 jars</strong><span>20% OFF</span><small>Retail price</small></div>
+      <div><strong>100+ jars</strong><span>25% OFF</span><small>Retail price</small></div>
+    </div>
+    <p class="bulk-note"><strong>Free standard shipping</strong> on qualifying orders within the contiguous United States.</p>
+    <h2>Make It Your Own</h2>
+    <div class="bulk-grid bulk-options">
+      <div><h3>Choose your size</h3><p>2oz, 4oz or 8oz jars.</p></div>
+      <div><h3>Choose your fragrance</h3><p>Up to two available fragrances per order.</p></div>
+      <div><h3>Customize your colors</h3><p>Up to two colors per jar, with consistent designs across the order.</p></div>
+      <div><h3>Personalized labels</h3><p>One custom top label design included. All jars retain our standard branding. Additional designs may incur a fee.</p></div>
+    </div>
+    <h2>Ordering Information</h2>
+    <ul>
+      <li>Minimum of 30 jars of the same size.</li>
+      <li>Allow approximately 7–14 business days for production, depending on availability and customization. Shipping time is additional.</li>
+      <li>Full payment is required before production begins.</li>
+      <li>Customized orders are final sale and cannot be canceled once production begins.</li>
+      <li>Bulk pricing cannot be combined with other discounts or promotions.</li>
+    </ul>
+    <div class="bulk-note"><h3>Try Before You Order</h3><p>We recommend purchasing a 2oz jar to experience your chosen fragrance before ordering in bulk. Contact us to discuss a customized sample with your preferred colors.</p></div>
+    <div class="bulk-form-card">
+      <h2>Request a Bulk Order</h2>
+      <p>Tell us about your event and we’ll confirm availability, pricing and timing before you place your order.</p>
+      {% form 'contact', id: 'BulkOrderForm', class: 'bulk-form' %}
+        {% if form.posted_successfully? %}<p role="status" class="bulk-note" tabindex="-1" autofocus>Thank you! Your bulk order inquiry has been sent.</p>{% endif %}
+        {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        <input type="hidden" name="contact[Topic]" value="Bulk order">
+        <div class="bulk-fields">
+          <div><label for="BulkName">Full name *</label><input id="BulkName" name="contact[name]" autocomplete="name" required value="{{ form.name | default: customer.name | escape }}"></div>
+          <div><label for="BulkEmail">Email address *</label><input id="BulkEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></div>
+          <div><label for="BulkEvent">Type of event *</label><input id="BulkEvent" name="contact[Event type]" required></div>
+          <div><label for="BulkEventDate">Event date *</label><input id="BulkEventDate" type="date" name="contact[Event date]" required></div>
+          <div><label for="BulkDelivery">Desired delivery date *</label><input id="BulkDelivery" type="date" name="contact[Desired delivery date]" required></div>
+          <div><label for="BulkSize">Jar size *</label><select id="BulkSize" name="contact[Jar size]" required><option value="">Select size</option><option>2oz</option><option>4oz</option><option>8oz</option></select></div>
+          <div><label for="BulkQty">Number of jars *</label><input id="BulkQty" type="number" name="contact[Quantity]" min="30" step="1" required></div>
+          <div><label for="BulkZip">Shipping ZIP code *</label><input id="BulkZip" name="contact[Shipping ZIP]" autocomplete="postal-code" required></div>
+          <div><label for="BulkScent">Fragrance preference(s) *</label><input id="BulkScent" name="contact[Fragrance preferences]" placeholder="Up to two fragrances" required></div>
+          <div><label for="BulkColor">Color preference(s)</label><input id="BulkColor" name="contact[Color preferences]" placeholder="Up to two colors per jar"></div>
+        </div>
+        <label for="BulkLabel">Custom label message</label><input id="BulkLabel" name="contact[Custom label message]" placeholder="Names, date or special message">
+        <label for="BulkBody">Additional requests</label><textarea id="BulkBody" name="contact[body]" rows="5">{{ form.body | escape }}</textarea>
+        <button class="button button--primary" type="submit">Request a Quote</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+<style>
+.bulk-page{background:#fffaf3;color:#334754;padding-bottom:clamp(3rem,7vw,6rem)}
+.bulk-hero{text-align:center;padding-block:clamp(3rem,7vw,5rem);max-width:950px}
+.bulk-wave{color:#6d91a8;font-size:2.2rem;line-height:1}
+.bulk-page h1,.bulk-page h2,.bulk-page h3{color:#16324a}
+.bulk-page h1{font-size:clamp(2.5rem,6vw,4.5rem);margin:.4rem 0 1rem}
+.bulk-hero p{max-width:700px;margin:.6rem auto}
+.bulk-inner{max-width:950px}.bulk-inner h2{text-align:center;margin:2.5rem 0 1rem}
+.bulk-grid{display:grid;gap:1rem}.bulk-tiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bulk-tiers>div,.bulk-options>div{background:white;border:1px solid #dfd5c7;border-radius:16px;padding:1.5rem;text-align:center}
+.bulk-tiers strong,.bulk-tiers span,.bulk-tiers small{display:block}.bulk-tiers span{font-size:clamp(1.5rem,4vw,2.6rem);font-weight:700;color:#567f99}
+.bulk-options{grid-template-columns:repeat(2,minmax(0,1fr))}.bulk-options h3,.bulk-note h3{margin:0 0 .4rem}.bulk-options p,.bulk-note p{margin:0}
+.bulk-note{background:#f4eadc;padding:1.2rem 1.5rem;border-radius:12px;margin:1.5rem 0}
+.bulk-form-card{background:white;border-radius:24px;padding:clamp(1.25rem,4vw,2.75rem);margin-top:2.5rem;box-shadow:0 18px 45px rgba(22,50,74,.1)}
+.bulk-form-card h2{margin-top:0}.bulk-form-card>p{text-align:center}
+.bulk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.bulk-form label{display:block;color:#16324a;font-weight:700;margin-bottom:.35rem}
+.bulk-form input:not([type=hidden]),.bulk-form select,.bulk-form textarea{box-sizing:border-box;width:100%;min-height:48px;padding:.75rem .9rem;border:1px solid #cbd4d9;border-radius:10px;background:#fffdf9;color:#1f2a33;font:inherit;margin-bottom:1rem}
+.bulk-form textarea{resize:vertical}.bulk-form button{margin-top:.5rem}
+@media(max-width:600px){.bulk-tiers,.bulk-options,.bulk-fields{grid-template-columns:1fr}.bulk-form button{width:100%}}
+</style>
+{% schema %}
+{"name":"Bulk orders","settings":[]}
+{% endschema %}
