@@ -4,6 +4,21 @@
 {% assign requires_warm_weather_acknowledgment = false %}
 {% assign is_shimmer_body_oil = false %}
 {% assign normalized_product_title = product.title | downcase %}
+{% assign normalized_product_type = product.type | downcase %}
+{% assign is_whipped_body_butter = false %}
+{% assign is_perfume = false %}
+{% if normalized_product_type == 'whipped body butter' or normalized_product_title contains 'whipped body butter' %}
+  {% assign is_whipped_body_butter = true %}
+{% endif %}
+{% if normalized_product_type == 'perfume' or normalized_product_title contains 'perfume' %}
+  {% assign is_perfume = true %}
+{% endif %}
+{% assign show_scent_first = false %}
+{% if is_whipped_body_butter or is_perfume %}
+  {% assign show_scent_first = true %}
+{% endif %}
+{% assign scent_description = product.metafields.custom.scent_description %}
+{% assign scent_notes = product.metafields.custom.scent_notes %}
 {% if collection.handle == 'shimmer-body-oil' or normalized_product_title contains 'shimmer body oil' %}
   {% assign is_shimmer_body_oil = true %}
 {% endif %}
@@ -50,7 +65,20 @@
         <s data-product-compare-price{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
       </div>
 
-      {% if product.description != blank %}
+      {% if show_scent_first %}
+        {% if scent_notes != blank or scent_description != blank or product.description != blank %}
+          <div class="product-description rte">
+            <h2 class="product-scent-heading">Scent Notes</h2>
+            {% if scent_notes != blank %}
+              {{ scent_notes | metafield_tag }}
+            {% elsif scent_description != blank %}
+              {{ scent_description | metafield_tag }}
+            {% else %}
+              {{ product.description | replace_first: 'Scent Description: ', '' | replace_first: 'Scent Notes: ', '' }}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% elsif product.description != blank %}
         <div class="product-description rte">{{ product.description }}</div>
       {% endif %}
 
@@ -115,27 +143,29 @@
       </div>
 
       <div class="product-accordions">
-        {% assign scent_description = product.metafields.custom.scent_description %}
-        {% assign scent_notes = product.metafields.custom.scent_notes %}
         {% assign directions = product.metafields.custom.directions %}
         {% assign ingredients = product.metafields.custom.ingredients %}
         {% assign shipping_note = product.metafields.custom.shipping_note %}
         {% assign returns_policy = product.metafields.custom.returns_exchange_policy %}
 
-        {% if scent_description != blank %}
+        {% if scent_description != blank and show_scent_first == false %}
           <details open><summary>Scent Description</summary><div class="rte">{{ scent_description | metafield_tag }}</div></details>
         {% endif %}
-        {% if scent_notes != blank %}
+        {% if scent_notes != blank and show_scent_first == false %}
           <details{% if scent_description == blank %} open{% endif %}><summary>Scent Notes</summary><div class="rte">{{ scent_notes | metafield_tag }}</div></details>
         {% endif %}
-        {% if directions != blank or is_shimmer_body_oil %}
+        {% if directions != blank or is_shimmer_body_oil or show_scent_first %}
           <details>
             <summary>How to Use</summary>
             <div class="rte">
               {% if directions != blank %}
                 {{ directions | metafield_tag }}
-              {% else %}
+              {% elsif is_shimmer_body_oil %}
                 <p>Massage a few drops onto skin after a shower, while skin is still slightly damp.</p>
+              {% elsif is_whipped_body_butter %}
+                <p>Massage a small amount into clean skin. Use after a shower or whenever your skin feels dry.</p>
+              {% else %}
+                <p>Spray lightly onto pulse points, such as your wrists or neck.</p>
               {% endif %}
               {% if is_shimmer_body_oil %}
                 <p>For the shimmer finish, shake well before each use to mix the settled mica back into the oil.</p>
@@ -143,14 +173,18 @@
             </div>
           </details>
         {% endif %}
-        {% if ingredients != blank or is_shimmer_body_oil %}
+        {% if ingredients != blank or is_shimmer_body_oil or show_scent_first %}
           <details>
             <summary>Ingredients</summary>
             <div class="rte">
               {% if ingredients != blank %}
                 {{ ingredients | metafield_tag }}
-              {% else %}
+              {% elsif is_shimmer_body_oil %}
                 <p>Grapeseed oil, jojoba oil, sunflower oil, vitamin E, and fragrance oil. The shimmer finish also contains mica powder.</p>
+              {% elsif is_whipped_body_butter %}
+                <p>Our whipped body butter base contains shea butter, mango butter, coconut oil, jojoba oil, vitamin E, and arrowroot powder. Scented and colored varieties may also contain fragrance oil and mica. See the product label for the full ingredient list.</p>
+              {% else %}
+                <p>For the ingredient list for this scent, check the bottle label or <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> before ordering.</p>
               {% endif %}
             </div>
           </details>
@@ -189,6 +223,8 @@
   .product-price { display: flex; align-items: baseline; gap: .75rem; margin-bottom: 1.4rem; color: #16324a; font-size: 1.35rem; font-weight: 700; }
   .product-price s { color: rgba(31, 42, 51, .5); font-size: 1rem; font-weight: 400; }
   .product-description { color: rgba(31, 42, 51, .78); }
+  .product-scent-heading { margin: 0 0 .45rem; color: #16324a; font-size: 1rem; }
+  .product-scent-heading + p { margin-top: 0; }
   .product-description p:first-child { margin-top: 0; }
   .product-form { margin-top: 1.75rem; }
   .product-options { display: grid; gap: 1rem; }
