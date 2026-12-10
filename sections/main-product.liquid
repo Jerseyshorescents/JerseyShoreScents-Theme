@@ -106,8 +106,16 @@
               <div class="product-option">
                 <label for="ProductOption-{{ section.id }}-{{ option.position }}">{{ option.name }}</label>
                 <select id="ProductOption-{{ section.id }}-{{ option.position }}" data-option-position="{{ option.position }}">
+                  {% assign option_name = option.name | downcase | strip %}
                   {% for value in option.values %}
-                    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value }}</option>
+                    {% assign option_label = value | append: '' | strip %}
+                    {% if is_perfume and option_name == 'volume' %}
+                      {% case option_label %}
+                        {% when '30', '50', '100' %}
+                          {% assign option_label = option_label | append: 'ml' %}
+                      {% endcase %}
+                    {% endif %}
+                    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ option_label | escape }}</option>
                   {% endfor %}
                 </select>
               </div>
