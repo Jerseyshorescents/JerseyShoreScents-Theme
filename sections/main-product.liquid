@@ -11,7 +11,9 @@
   {% assign is_whipped_body_butter = true %}
 {% endif %}
 {% if normalized_product_type == 'perfume' or normalized_product_title contains 'perfume' %}
-  {% assign is_perfume = true %}
+  {% unless normalized_product_title contains 'sample' or normalized_product_title contains 'perfume lab' %}
+    {% assign is_perfume = true %}
+  {% endunless %}
 {% endif %}
 {% assign show_scent_first = false %}
 {% if is_whipped_body_butter or is_perfume %}
@@ -19,6 +21,19 @@
 {% endif %}
 {% assign scent_description = product.metafields.custom.scent_description %}
 {% assign scent_notes = product.metafields.custom.scent_notes %}
+{% assign product_scent_copy = product.description %}
+{% if is_perfume %}
+  {% if product.description contains 'Introducing our luxurious' or product.description contains 'Fragrance is a personal experience' %}
+    {% comment %}Imported perfume descriptions put the shared copy before the scent-specific paragraph.{% endcomment %}
+    {% if product.description contains 'Scent Description:' %}
+      {% assign product_scent_copy = product.description | split: 'Scent Description:' | last | strip_html | strip | escape %}
+    {% elsif product.description contains 'Scent Notes:' %}
+      {% assign product_scent_copy = product.description | split: 'Scent Notes:' | last | strip_html | strip | escape %}
+    {% else %}
+      {% assign product_scent_copy = '' %}
+    {% endif %}
+  {% endif %}
+{% endif %}
 {% if collection.handle == 'shimmer-body-oil' or normalized_product_title contains 'shimmer body oil' %}
   {% assign is_shimmer_body_oil = true %}
 {% endif %}
@@ -66,7 +81,7 @@
       </div>
 
       {% if show_scent_first %}
-        {% if scent_notes != blank or scent_description != blank or product.description != blank %}
+        {% if scent_notes != blank or scent_description != blank or product_scent_copy != blank %}
           <div class="product-description rte">
             <h2 class="product-scent-heading">Scent Notes</h2>
             {% if scent_notes != blank %}
@@ -74,7 +89,7 @@
             {% elsif scent_description != blank %}
               {{ scent_description | metafield_tag }}
             {% else %}
-              {{ product.description | replace_first: 'Scent Description: ', '' | replace_first: 'Scent Notes: ', '' }}
+              {{ product_scent_copy | replace_first: 'Scent Description: ', '' | replace_first: 'Scent Notes: ', '' }}
             {% endif %}
           </div>
         {% endif %}
@@ -154,6 +169,14 @@
         {% if scent_notes != blank and show_scent_first == false %}
           <details{% if scent_description == blank %} open{% endif %}><summary>Scent Notes</summary><div class="rte">{{ scent_notes | metafield_tag }}</div></details>
         {% endif %}
+        {% if is_perfume %}
+          <details>
+            <summary>About Our Perfumes</summary>
+            <div class="rte">
+              <p>Our Eau de Parfum is hand-poured to order and bottled in glass. Choose from 30 mL, 50 mL, or 100 mL, depending on availability.</p>
+            </div>
+          </details>
+        {% endif %}
         {% if directions != blank or is_shimmer_body_oil or show_scent_first %}
           <details>
             <summary>How to Use</summary>
@@ -169,6 +192,8 @@
               {% endif %}
               {% if is_shimmer_body_oil %}
                 <p>For the shimmer finish, shake well before each use to mix the settled mica back into the oil.</p>
+              {% elsif is_perfume %}
+                <p>Give the fragrance time to settle. Your skin chemistry, natural oils, and even the weather can influence which notes stand out and how the scent wears throughout the day.</p>
               {% endif %}
             </div>
           </details>
@@ -184,7 +209,7 @@
               {% elsif is_whipped_body_butter %}
                 <p>Our whipped body butter base contains shea butter, mango butter, coconut oil, jojoba oil, vitamin E, and arrowroot powder. Scented and colored varieties may also contain fragrance oil and mica. See the product label for the full ingredient list.</p>
               {% else %}
-                <p>For the ingredient list for this scent, check the bottle label or <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> before ordering.</p>
+                <p>Our Eau de Parfum is blended with perfumer’s alcohol. For the full ingredient list for this scent, check the bottle label or <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> before ordering.</p>
               {% endif %}
             </div>
           </details>
@@ -236,13 +261,16 @@
             </div>
           </details>
         {% endif %}
-        {% if is_whipped_body_butter or returns_policy != blank or section.settings.returns_text != blank %}
+        {% if is_whipped_body_butter or is_perfume or returns_policy != blank or section.settings.returns_text != blank %}
           <details>
             <summary>Returns/Exchange Policy</summary>
             <div class="rte">
               {% if is_whipped_body_butter %}
                 <p>At Jersey Shore Scents, we take pride in every product we make. Because our body butters are handmade for personal use, all body butter sales are final. We’re unable to accept returns or exchanges or issue refunds for reasons such as scent, color, texture, or melting.</p>
                 <p>We understand that everyone’s preferences are unique, and we appreciate your understanding and support. We always welcome your feedback and reviews to help us improve.</p>
+              {% elsif is_perfume %}
+                <p>Because fragrance wears differently on everyone, we’re unable to offer refunds or exchanges based on scent preference or how a perfume wears on your skin.</p>
+                <p>We recommend trying our Perfume Sample Pack before buying a full-size bottle. <a href="{{ pages['contact'].url | default: '/pages/contact' }}">Contact us</a> for sample pack availability or to ask when the next batch will be ready.</p>
               {% elsif returns_policy != blank %}
                 {{ returns_policy | metafield_tag }}
               {% else %}
