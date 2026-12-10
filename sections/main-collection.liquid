@@ -22,6 +22,10 @@
         <h1>{{ collection.title }}</h1>
         {% if is_shimmer_body_oil_collection %}
           <div class="collection-hero__description rte"><p>A lightweight, scented body oil with an optional soft shimmer. Shake well before each use if you choose the shimmer finish.</p></div>
+        {% elsif section.settings.show_description and collection.handle == 'whipped-body-butters' %}
+          <div class="collection-hero__description rte"><p>Handcrafted whipped body butters made with shea and mango butters. Choose a scent to see its notes, ingredients, and directions.</p></div>
+        {% elsif section.settings.show_description and collection.handle == 'perfume' %}
+          <div class="collection-hero__description rte"><p>Explore our handcrafted perfumes. Choose a scent to see its fragrance notes and product details.</p></div>
         {% elsif section.settings.show_description and collection.description != blank %}
           <div class="collection-hero__description rte">{{ collection.description }}</div>
         {% endif %}
