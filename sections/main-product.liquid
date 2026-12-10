@@ -209,7 +209,7 @@
               {% elsif is_whipped_body_butter %}
                 <p>Our whipped body butter base contains shea butter, mango butter, coconut oil, jojoba oil, vitamin E, and arrowroot powder. Scented and colored varieties may also contain fragrance oil and mica. See the product label for the full ingredient list.</p>
               {% else %}
-                <p>Our Eau de Parfum is blended with perfumer’s alcohol. For the full ingredient list for this scent, check the bottle label or <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> before ordering.</p>
+                <p>Perfumer’s alcohol and fragrance oil.</p>
               {% endif %}
             </div>
           </details>
@@ -255,6 +255,8 @@
                 <p>If you’re concerned about the heat, <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> about purchasing an extra ice pack. You can also explore our <a href="{{ collections['shimmer-body-oil'].url | default: '/collections/shimmer-body-oil' }}">Body Oils</a> for summer orders.</p>
               {% elsif shipping_note != blank %}
                 {{ shipping_note | metafield_tag }}
+              {% elsif is_perfume %}
+                {{ section.settings.shipping_text | replace: ' during warm weather', '' }}
               {% else %}
                 {{ section.settings.shipping_text }}
               {% endif %}
