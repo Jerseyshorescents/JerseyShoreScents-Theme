@@ -189,6 +189,30 @@
             </div>
           </details>
         {% endif %}
+        {% if is_whipped_body_butter %}
+          <details>
+            <summary>💛 Why Choose Us?</summary>
+            <div class="rte">
+              <ul>
+                <li>Great for all skin types</li>
+                <li>Handmade with care and transparency</li>
+                <li>Honest reviews help us grow and help others decide</li>
+              </ul>
+              <p>We love hearing from you! Your feedback lets us know what’s working and what we can improve. Plus, every order includes 2–3 free samples. You can request scents you’d like to try in your order notes. We’ll include your requests when samples of those scents are available.</p>
+            </div>
+          </details>
+          <details>
+            <summary>⚠️ Important Care Tips</summary>
+            <div class="rte">
+              <p>Our Whipped Body Butter has a shelf life of about 6 months. To keep it fresh and fluffy, follow these care tips.</p>
+              <ul>
+                <li>Avoid contact with water.</li>
+                <li>Keep the jar closed when it’s not in use.</li>
+                <li>Store it in a cool place or refrigerate it during hot months.</li>
+              </ul>
+            </div>
+          </details>
+        {% endif %}
         {% if shipping_note != blank or section.settings.shipping_text != blank %}
           <details><summary>Shipping Concerns</summary><div class="rte">{% if shipping_note != blank %}{{ shipping_note | metafield_tag }}{% else %}{{ section.settings.shipping_text }}{% endif %}</div></details>
         {% endif %}
