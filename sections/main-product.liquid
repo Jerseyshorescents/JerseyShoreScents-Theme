@@ -213,14 +213,41 @@
             </div>
           </details>
         {% endif %}
-        {% if shipping_note != blank or section.settings.shipping_text != blank %}
-          <details><summary>Shipping Concerns</summary><div class="rte">{% if shipping_note != blank %}{{ shipping_note | metafield_tag }}{% else %}{{ section.settings.shipping_text }}{% endif %}</div></details>
+        {% if is_whipped_body_butter or shipping_note != blank or section.settings.shipping_text != blank %}
+          <details>
+            <summary>Shipping Concerns</summary>
+            <div class="rte">
+              {% if is_whipped_body_butter %}
+                <h3>Warm Weather Notice</h3>
+                <p>Our Whipped Body Butters are made with natural oils and butters. They’re semi-soft at room temperature and melt into warm skin.</p>
+                <p>In warm weather, body butter can melt in transit. Melting changes the whipped texture and may leave it closer to a body balm, while the butter still moisturizes. Whipping adds tiny air bubbles that give the butter its fluffy texture and volume. When the butter melts, those bubbles collapse. A jar filled before shipment can then look partially full.</p>
+                <p>Starting around the end of May, we take extra care with warm-weather orders.</p>
+                <ul>
+                  <li>We inspect every product before shipment.</li>
+                  <li>We include an ice pack with body butter orders.</li>
+                </ul>
+                <p>Temperatures can vary along the shipping route, in mail trucks, and in mailboxes. We’re unable to offer refunds or exchanges for melting.</p>
+                <p>If you’re concerned about the heat, <a href="{{ pages['contact'].url | default: '/pages/contact' }}">contact us</a> about purchasing an extra ice pack. You can also explore our <a href="{{ collections['shimmer-body-oil'].url | default: '/collections/shimmer-body-oil' }}">Body Oils</a> for summer orders.</p>
+              {% elsif shipping_note != blank %}
+                {{ shipping_note | metafield_tag }}
+              {% else %}
+                {{ section.settings.shipping_text }}
+              {% endif %}
+            </div>
+          </details>
         {% endif %}
-        {% if returns_policy != blank or section.settings.returns_text != blank %}
+        {% if is_whipped_body_butter or returns_policy != blank or section.settings.returns_text != blank %}
           <details>
             <summary>Returns/Exchange Policy</summary>
             <div class="rte">
-              {% if returns_policy != blank %}{{ returns_policy | metafield_tag }}{% else %}{{ section.settings.returns_text }}{% endif %}
+              {% if is_whipped_body_butter %}
+                <p>At Jersey Shore Scents, we take pride in every product we make. Because our body butters are handmade for personal use, all body butter sales are final. We’re unable to accept returns or exchanges or issue refunds for reasons such as scent, color, texture, or melting.</p>
+                <p>We understand that everyone’s preferences are unique, and we appreciate your understanding and support. We always welcome your feedback and reviews to help us improve.</p>
+              {% elsif returns_policy != blank %}
+                {{ returns_policy | metafield_tag }}
+              {% else %}
+                {{ section.settings.returns_text }}
+              {% endif %}
               {% if shop.refund_policy.url != blank %}<p><a href="{{ shop.refund_policy.url }}">Read the full return policy</a></p>{% endif %}
             </div>
           </details>
