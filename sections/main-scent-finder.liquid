@@ -21,7 +21,7 @@
       <fieldset>
         <legend><b>2</b> Which notes do you enjoy? <small>Choose all that apply.</small></legend>
         <div class="quiz-options quiz-options--notes">
-          {% assign notes = 'vanilla,coconut,coffee,caramel,cherry,grape,citrus,amber,floral,aquatic,fruity,clean' | split: ',' %}
+          {% assign notes = 'vanilla,coconut,coffee,caramel,cherry,grape,citrus,amber,floral,aquatic,fruity,clean,nutty,creamy,candy' | split: ',' %}
           {% for note in notes %}<label><input type="checkbox" name="notes" value="{{ note }}"><span>{{ note | capitalize }}</span></label>{% endfor %}
         </div>
       </fieldset>
